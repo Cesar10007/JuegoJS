@@ -30,7 +30,7 @@
             const carta = document.createElement("div")
             carta.innerHTML =`
                 <div class ="frente">${emoji}</div>
-                <div class = "trasera">🂠</div>
+                <div class = "trasera">🎴</div>
             `
             tablero.appendChild(carta)
             carta.classList.add("carta")
@@ -46,6 +46,7 @@
                     if (carta1.querySelector(".frente").textContent == carta2.querySelector(".frente").textContent){
                         carta1.classList.add("encontrada")
                         carta2.classList.add("encontrada")
+                        
                         if (document.querySelectorAll(".encontrada").length == 16) {
                             clearInterval(intervalo)
                             alert("¡Ganaste! Tiempo: " + segundos + "s")

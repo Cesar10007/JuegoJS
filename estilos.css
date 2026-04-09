@@ -1,7 +1,24 @@
+body{
+    text-align: center;
+    background-color: #e9dccd;
+}
+
+#cronometro{
+    background-color: #849974;
+    width: fit-content;
+    margin: 25px auto;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: fantasy;
+
+}
 #tablero {
     display: grid;
     grid-template-columns: repeat(4, 100px);
     gap: 10px;
+    margin: 0 auto;
+    width: fit-content;
 }
 
 .carta {
@@ -14,6 +31,7 @@
     justify-content: center;
     cursor: pointer;
     position: relative;
+    border-radius: 15px;
 }
 
 .frente, .trasera {
@@ -24,6 +42,7 @@
     align-items: center;
     justify-content: center;
     font-size: 40px;
+    border-radius: 15px;
 }
 
 .frente {
@@ -32,5 +51,5 @@
 
 
 .trasera {
-    background-color: orange;
+    background-color: #36384c;
 }
