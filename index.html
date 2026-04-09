@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div id="cronometro">Tiempo: 0s</div>
+    <div id="tablero">
+    </div>
+    <script>
+        let segundos = 0
+        const intervalo = setInterval(() => {
+            segundos++
+            document.getElementById("cronometro").textContent = `Tiempo: ${segundos}s`
+
+        },1000)
+        const imagenes = ["🍎", "🍌", "🍇","🥝","🍉","🥭","🍑","🍓"]
+
+        let parejas = imagenes.concat(imagenes)
+        parejas.sort(() => Math.random() - 0.5)
+        const tablero = document.getElementById("tablero")
+        let carta1 = null
+        let carta2 = null
+        let bloqueado = false
+
+        parejas.forEach((emoji) =>{
+            const carta = document.createElement("div")
+            carta.innerHTML =`
+                <div class ="frente">${emoji}</div>
+                <div class = "trasera">🂠</div>
+            `
+            tablero.appendChild(carta)
+            carta.classList.add("carta")
+            carta.addEventListener("click", () =>{
+                if (bloqueado) return
+                if (carta.classList.contains("encontrada")) return
+                const trasera = carta.querySelector(".trasera")
+                trasera.style.display="none";
+                if (carta1 == null){
+                    carta1 = carta
+                }else{
+                    carta2 = carta
+                    if (carta1.querySelector(".frente").textContent == carta2.querySelector(".frente").textContent){
+                        carta1.classList.add("encontrada")
+                        carta2.classList.add("encontrada")
+                        if (document.querySelectorAll(".encontrada").length == 16) {
+                            clearInterval(intervalo)
+                            alert("¡Ganaste! Tiempo: " + segundos + "s")
+                        }
+                    } else {
+                        const c1 = carta1
+                        const c2 = carta2
+                        bloqueado = true
+                        setTimeout(() => {
+                            c1.querySelector(".trasera").style.display = "flex"
+                            c2.querySelector(".trasera").style.display = "flex"
+                            bloqueado = false
+                        }, 2000)
+                    }
+                    carta1 = null
+                    carta2 = null
+                }
+            })
+        })
+    </script>
+</body>
+</html>
